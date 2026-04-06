@@ -1,0 +1,6 @@
+team1,team2,team1_win_prob,team2_win_prob,predicted_winner,confidence,top_factor_1,top_factor_2
+Mumbai Indians,Chennai Super Kings,0.3637,0.6363,Chennai Super Kings,Medium,Strength Gap (T1 − T2),Toss Decision: Bat First
+Royal Challengers Bangalore,Kolkata Knight Riders,0.562,0.438,Royal Challengers Bangalore,Low,Toss Decision: Bat First,Toss Won by Team 1
+Sunrisers Hyderabad,Delhi Capitals,0.699,0.301,Sunrisers Hyderabad,Medium,Venue Chasing Advantage,Batting Gap
+Rajasthan Royals,Punjab Kings,0.6147,0.3853,Rajasthan Royals,Medium,Batting Gap,Bowling Gap
+Gujarat Titans,Lucknow Super Giants,0.6163,0.3837,Gujarat Titans,Medium,Team 2 Bowling Strength,Bowling Gap

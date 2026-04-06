@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  # ── Streamlit UI ─────────────────────────────────────────────────────────────
+  streamlit:
+    build: .
+    container_name: ipl_predictor_ui
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models     # persist trained artifacts
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: streamlit run app/streamlit_app.py
+             --server.port=8501
+             --server.address=0.0.0.0
+             --server.headless=true
+    restart: unless-stopped
+
+  # ── FastAPI REST service ──────────────────────────────────────────────────────
+  api:
+    build: .
+    container_name: ipl_predictor_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: uvicorn api:app --host 0.0.0.0 --port 8000 --workers 2
+    restart: unless-stopped
+    depends_on:
+      - streamlit
